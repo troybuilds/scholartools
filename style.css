@@ -153,3 +153,134 @@ main {
     margin-top: 2rem;
   }
 }
+
+/* ── SHARED SITE NAVIGATION & FOOTER ──
+   Used by the informational pages in /tools/. All rules are scoped to
+   .site-nav and .site-footer so they cannot affect other content.
+   Visual reference: the nav and footer on the calculator pages. */
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin: -1.5rem 0 2.5rem;
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav .site-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav .site-logo span {
+  color: var(--accent);
+}
+
+.site-nav .site-logo:hover,
+.site-nav .site-logo:focus-visible {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav ul,
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav ul {
+  gap: 0.25rem;
+  margin-right: -0.75rem;
+}
+
+.site-nav li,
+.site-footer li {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.site-nav ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav ul a:hover,
+.site-nav ul a:focus-visible,
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.site-footer ul {
+  justify-content: center;
+  gap: 0 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .site-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin: -1rem 0 2rem;
+  }
+
+  .site-nav ul {
+    margin: 0 0 0 -0.75rem;
+  }
+
+  .site-footer {
+    margin-top: 3rem;
+  }
+
+  .site-footer ul {
+    gap: 0;
+  }
+}
