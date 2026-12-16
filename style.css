@@ -284,3 +284,27 @@ main {
     gap: 0;
   }
 }
+
+/* ── TABLES ── */
+/* Used by the "If I Have" pages (weight tables). No other page that loads
+   this stylesheet contains a table. */
+table {
+  border-collapse: collapse;
+  margin: 0 0 1.2rem;
+}
+
+th,
+td {
+  padding: 0.55rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--text);
+  font-weight: 600;
+}
+
+td {
+  color: var(--muted);
+}
