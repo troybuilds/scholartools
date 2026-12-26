@@ -429,7 +429,7 @@
           How many semesters does it take to raise my GPA from 2.5 to 3.0?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-a">It depends entirely on how many credits you've already completed. With 30 credits at a 2.5 GPA, earning straight A's (4.0) for two semesters of 15 credits each would bring your GPA to about 3.1. With 60 credits at 2.5, the same two semesters only gets you to about 2.8. The more credits you have, the longer it takes. Use this calculator with your actual numbers to see your exact timeline.</div>
+        <div class="faq-a">It depends entirely on how many credits you've already completed. With 30 credits at a 2.5 GPA, earning straight A's (4.0) for two semesters of 15 credits each would bring your GPA to 3.25. With 60 credits at 2.5, the same two semesters only gets you to 3.0. The more credits you have, the longer it takes. Use this calculator with your actual numbers to see your exact timeline.</div>
       </div>
 
       <div class="faq-item">
@@ -523,6 +523,17 @@
 <script>
   let selectedGP = 3.7;
 
+  const DEFAULT_ERROR = '⚠ Please fill in all fields. Target GPA must be higher than current GPA and no greater than 4.0.';
+  const MAX_PROJECTION_SEMESTERS = 100;
+
+  // Round up to a whole number, but treat values within floating-point error
+  // of an integer as that integer (e.g. 84.00000000000003 -> 84, not 85).
+  function ceilWithTolerance(x) {
+    const nearest = Math.round(x);
+    if (Math.abs(x - nearest) <= 1e-9 * Math.max(1, Math.abs(x))) return nearest;
+    return Math.ceil(x);
+  }
+
   function selectGrade(btn) {
     document.querySelectorAll('.grade-chip').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -542,19 +553,24 @@
       showError(); return;
     }
 
-    if (selectedGP <= targetGPA) {
-      document.getElementById('error-msg').textContent = '⚠ Your planned grade average must be higher than your target GPA to make progress.';
-      showError(); return;
+    if (creditsPerSem < 1 || creditsPerSem > 30) {
+      showError('⚠ Credits per semester must be between 1 and 30.'); return;
     }
-    document.getElementById('error-msg').textContent = '⚠ Please fill in all fields. Target GPA must be higher than current GPA and no greater than 4.0.';
+
+    if (selectedGP <= targetGPA) {
+      showError('⚠ Your planned grade average must be higher than your target GPA to make progress.'); return;
+    }
 
     // How many credits needed at selectedGP to reach targetGPA
     // targetGPA = (currentGPA * currentCredits + selectedGP * x) / (currentCredits + x)
     // Solve for x:
-    const creditsNeeded = Math.ceil(
-      (targetGPA - currentGPA) * currentCredits / (selectedGP - targetGPA)
-    );
-    const semestersNeeded = Math.ceil(creditsNeeded / creditsPerSem);
+    const rawCredits = (targetGPA - currentGPA) * currentCredits / (selectedGP - targetGPA);
+    const creditsNeeded = Math.max(1, ceilWithTolerance(rawCredits));
+    const semestersNeeded = Math.max(1, ceilWithTolerance(rawCredits / creditsPerSem));
+
+    if (!isFinite(creditsNeeded) || !isFinite(semestersNeeded) || semestersNeeded > MAX_PROJECTION_SEMESTERS) {
+      showError('⚠ These inputs would take more than ' + MAX_PROJECTION_SEMESTERS + ' semesters to reach your target, which is too large to project. Check your numbers or try a closer target GPA.'); return;
+    }
     const gpaGain = Math.round((targetGPA - currentGPA) * 100) / 100;
     const totalCredits = currentCredits + creditsNeeded;
 
@@ -588,7 +604,8 @@
       runningCredits   += semCredits;
       const projGPA     = runningPoints / runningCredits;
       const projFixed   = projGPA.toFixed(2);
-      const isTarget    = targetReachedAt === -1 && projGPA >= targetGPA;
+      const reached     = projGPA >= targetGPA || Math.abs(projGPA - targetGPA) <= 1e-9 * Math.max(1, targetGPA);
+      const isTarget    = targetReachedAt === -1 && reached;
       if (isTarget) targetReachedAt = s;
 
       const tr = document.createElement('tr');
@@ -597,7 +614,7 @@
         <td>Semester ${s}${isTarget ? '<span class="target-badge">Goal!</span>' : ''}</td>
         <td style="text-align:center;">${semCredits}</td>
         <td style="text-align:center;">${runningCredits}</td>
-        <td class="highlight" style="color:${projGPA >= targetGPA ? 'var(--accent2)' : projGPA >= currentGPA + 0.1 ? 'var(--accent)' : 'var(--muted)'}">
+        <td class="highlight" style="color:${reached ? 'var(--accent2)' : projGPA >= currentGPA + 0.1 ? 'var(--accent)' : 'var(--muted)'}">
           ${projFixed}
         </td>
       `;
@@ -617,7 +634,11 @@
     document.getElementById('result-box').classList.add('visible');
   }
 
-  function showError() { document.getElementById('error-msg').classList.add('visible'); }
+  function showError(message) {
+    const el = document.getElementById('error-msg');
+    el.textContent = message || DEFAULT_ERROR;
+    el.classList.add('visible');
+  }
   function hideResult() {
     document.getElementById('result-box').classList.remove('visible');
     document.getElementById('error-msg').classList.remove('visible');
