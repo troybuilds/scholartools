@@ -598,6 +598,18 @@
       .course-row { grid-template-columns: 1fr 95px 60px 30px; gap: 0.4rem; }
       .cum-gpa-number { font-size: 2.8rem; }
     }
+    /* Formula separator line (its own line, as the old <br> gave it). */
+    .formula-rule { display: block; }
+    /* Narrow phones: give the course name its own line so the grade and
+       credits columns fit, and keep the formula separator on one line that
+       stops at the box edge instead of wrapping or widening the page. */
+    @media (max-width: 480px) {
+      .course-col-headers,
+      .course-row { grid-template-columns: minmax(0, 1fr) 64px 30px; }
+      .course-col-headers > .col-label:first-child,
+      .course-row > .course-name-input { grid-column: 1 / -1; }
+      .formula-rule { width: 0; min-width: 100%; white-space: nowrap; overflow: hidden; }
+    }
   </style>
 </head>
 <body>
@@ -654,7 +666,7 @@ Use this college GPA calculator to calculate your cumulative GPA across multiple
         Calc 101  (A,  4cr) = 4.0 × 4 = 16.0<br>
         English   (B+, 3cr) = 3.3 × 3 =  9.9<br>
         History   (A−, 3cr) = 3.7 × 3 = 11.1<br>
-        ─────────────────────────────────────<br>
+        <span class="formula-rule">─────────────────────────────────────</span>
         GPA = 37.0 ÷ 10 = 3.70
       </div>
       <ol class="steps-list">

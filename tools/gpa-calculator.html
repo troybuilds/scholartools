@@ -677,6 +677,18 @@
       .input-row { grid-template-columns: 1fr; }
       .gpa-display { font-size: 3rem; }
     }
+
+    /* Narrow phones: give the course name its own line so the grade and
+       credits columns fit inside the card. */
+    @media (max-width: 480px) {
+      .col-headers,
+      .course-row { grid-template-columns: minmax(0, 1fr) 64px 30px; }
+      .col-headers > .col-label:first-child,
+      .course-row > .course-name { grid-column: 1 / -1; }
+    }
+
+    /* Keyboard focus ring for the scrollable grade scale table. */
+    .grade-scale-scroll:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -790,7 +802,7 @@ Use this GPA calculator to calculate your semester GPA using letter grades and c
     <div class="content-section">
       <h2>Grade Point Scale Reference</h2>
       <p>This calculator uses the standard 4.0 scale with plus/minus grades used by most US colleges and universities.</p>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+      <div class="grade-scale-scroll" role="region" aria-label="Grade point scale" tabindex="0" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow-x:auto;">
         <table class="grade-table">
           <thead>
             <tr>
