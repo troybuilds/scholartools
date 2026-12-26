@@ -286,8 +286,8 @@ main {
 }
 
 /* ── TABLES ── */
-/* Used by the "If I Have" pages (weight tables). No other page that loads
-   this stylesheet contains a table. */
+/* Used by informational pages that include data tables, such as the
+   "If I Have" pages, the score and guide articles, and the About page. */
 table {
   border-collapse: collapse;
   margin: 0 0 1.2rem;
@@ -307,4 +307,15 @@ th {
 
 td {
   color: var(--muted);
+}
+
+/* Narrow phones: reduce horizontal cell padding on all tables that use this
+   stylesheet (currently two- and three-column) so they fit within a 320px
+   viewport. */
+@media (max-width: 400px) {
+  th,
+  td {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
 }

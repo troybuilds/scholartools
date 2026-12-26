@@ -807,6 +807,21 @@
         gap: 0.35rem;
       }
     }
+
+    /* Narrow phones: give the assignment name its own line so the earned,
+       possible and grade columns fit inside the card. */
+    @media (max-width: 480px) {
+      .bulk-col-headers,
+      .bulk-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) 30px;
+        gap: 0.4rem;
+      }
+
+      .bulk-col-headers > .col-label:first-child,
+      .bulk-row > .bulk-name {
+        grid-column: 1 / -1;
+      }
+    }
   </style>
 </head>
 

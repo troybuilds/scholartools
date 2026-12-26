@@ -171,6 +171,9 @@
       border-radius: 14px; overflow: hidden; margin-bottom: 1.2rem;
     }
     .projection-header { padding: 1rem 1.4rem; border-bottom: 1px solid var(--border); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    /* Only the table scrolls sideways; the title and divider stay put. */
+    .projection-scroll { overflow-x: auto; }
+    .projection-scroll:focus-visible { outline: 2px solid var(--accent2); outline-offset: -2px; }
     .projection-table { width: 100%; border-collapse: collapse; }
     .projection-table th { padding: 0.6rem 1rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #3a3f50; text-align: left; border-bottom: 1px solid var(--border); }
     .projection-table td { padding: 0.7rem 1rem; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--muted); }
@@ -250,6 +253,22 @@
       .inputs-grid { grid-template-columns: 1fr; }
       .result-stats { grid-template-columns: 1fr 1fr; }
       .gpa-arrow-row { gap: 0.6rem; }
+    }
+
+    /* Narrow phones: tighten the projection table so all four columns fit
+       from about 375px wide. On narrower screens the table scrolls, and a
+       soft edge shadow shows which side has more columns. */
+    @media (max-width: 480px) {
+      .projection-scroll {
+        background:
+          linear-gradient(to right, var(--surface2) 30%, rgba(26,30,40,0)) left center / 40px 100% no-repeat local,
+          linear-gradient(to left, var(--surface2) 30%, rgba(26,30,40,0)) right center / 40px 100% no-repeat local,
+          radial-gradient(farthest-side at 0 50%, rgba(255,255,255,0.14), rgba(255,255,255,0)) left center / 14px 100% no-repeat scroll,
+          radial-gradient(farthest-side at 100% 50%, rgba(255,255,255,0.14), rgba(255,255,255,0)) right center / 14px 100% no-repeat scroll;
+      }
+      .projection-table th,
+      .projection-table td { padding-left: 0.45rem; padding-right: 0.45rem; }
+      .projection-table th { font-size: 0.65rem; letter-spacing: 0.03em; }
     }
   </style>
 </head>
@@ -379,6 +398,7 @@
         <!-- SEMESTER PROJECTION TABLE -->
         <div class="projection-card">
           <div class="projection-header">Semester-by-Semester Projection</div>
+          <div class="projection-scroll" role="region" aria-label="Semester-by-semester projection" tabindex="0">
           <table class="projection-table">
             <thead>
               <tr>
@@ -390,6 +410,7 @@
             </thead>
             <tbody id="projection-body"></tbody>
           </table>
+          </div>
         </div>
 
         <div class="summary-msg" id="summary-msg"></div>

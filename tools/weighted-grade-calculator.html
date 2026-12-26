@@ -659,6 +659,20 @@
       .result-grade-big { font-size: 3rem; }
       .breakdown-item { grid-template-columns: 100px 1fr 50px; }
     }
+
+    /* Formula separator line (its own line, as the old <br> gave it). */
+    .formula-rule { display: block; }
+
+    /* Narrow phones: give the category name its own line so the number
+       columns fit, and keep the formula separator on one line that stops at
+       the box edge instead of wrapping or widening the page. */
+    @media (max-width: 480px) {
+      .col-headers,
+      .cat-row { grid-template-columns: repeat(3, minmax(0, 1fr)) 30px; gap: 0.4rem; }
+      .col-headers > .col-label:first-child,
+      .cat-row > .cat-name { grid-column: 1 / -1; }
+      .formula-rule { width: 0; min-width: 100%; white-space: nowrap; overflow: hidden; }
+    }
   </style>
 </head>
 <body>
@@ -771,7 +785,7 @@ Use this weighted grade calculator to calculate your current class grade when as
         Quizzes   (15%): 92% → 92 × 0.15 = 13.8 pts<br>
         Midterm   (25%): 78% → 78 × 0.25 = 19.5 pts<br>
         Final     (40%): 85% → 85 × 0.40 = 34.0 pts<br>
-        ──────────────────────────────────────────<br>
+        <span class="formula-rule">──────────────────────────────────────────</span>
         Overall Grade = 84.9%  →  B
       </div>
       <p>Notice how a strong final exam (85%) carried a lot of weight and pulled the grade up even though the midterm (78%) was weaker. <strong>That's why knowing your weights matters</strong> — it tells you where to focus your energy.</p>
