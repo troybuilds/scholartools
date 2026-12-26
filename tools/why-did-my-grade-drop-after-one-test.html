@@ -6,7 +6,7 @@
 
   <title>Why Did My Grade Drop After One Test? | ScholarTools</title>
 
-  <meta name="description" content="Wondering why your grade dropped so much after one test? Learn how weighted grades work and calculate your updated average with ScholarTools." />
+  <meta name="description" content="If tests are a separate category, your first test can count for that category's full weight. See why one 70 can drop a 100 to an 85 early on but costs much less later." />
 
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -28,20 +28,77 @@
 <main>
 
   <p>
-    Your grade may drop heavily after one test if the test category
-    is weighted more than homework or participation assignments.
+    In many classes, grades are split into categories such as homework and
+    tests, each with its own weight. If the test category was empty before your
+    first test, that one test suddenly counts for the whole category. A single
+    average score can then cause a big drop, even if your other work is perfect.
+  </p>
+
+  <h2>How an Empty Category Works</h2>
+
+  <p>
+    Suppose homework is worth 50% of your grade and tests are worth 50%.
+    Before any tests, many gradebooks calculate your grade from homework alone.
+    If your homework average is 100, your grade shows as 100.
   </p>
 
   <p>
-    Many classes use weighted grading systems where tests and finals
-    count for a large percentage of the overall grade.
+    Now you score 70 on the first test. The test category has one score, so
+    its average is 70, and it immediately counts for its full 50%:
   </p>
 
-  <ul>
-    <li>Tests may be worth 40–70% of your class grade</li>
-    <li>A single low score can impact averages quickly</li>
-    <li>Future assignments can still help recover your grade</li>
-  </ul>
+  <p>
+    100 × 0.5 + 70 × 0.5 = 50 + 35 = 85
+  </p>
+
+  <p>
+    Your grade falls 15 points from one test, even though homework did not change.
+  </p>
+
+  <h2>Why Later Tests Move Your Grade Less</h2>
+
+  <p>
+    The same 70 costs much less once the category already has scores, because
+    it is averaged with them. With earlier tests at 90, your grade before the
+    new test is 100 × 0.5 + 90 × 0.5 = 95.
+  </p>
+
+  <table>
+  <thead>
+  <tr><th scope="col">Earlier tests at 90</th><th scope="col">Grade before → after a 70</th><th scope="col">Drop</th></tr>
+  </thead>
+  <tbody>
+  <tr><td>None (first test)</td><td>100 → 85</td><td>−15</td></tr>
+  <tr><td>1</td><td>95 → 90.0</td><td>−5.0</td></tr>
+  <tr><td>2</td><td>95 → 91.7</td><td>−3.3</td></tr>
+  <tr><td>3</td><td>95 → 92.5</td><td>−2.5</td></tr>
+  </tbody>
+  </table>
+
+  <p>
+    With one earlier 90, the test average becomes (90 + 70) ÷ 2 = 80, so your
+    grade is 100 × 0.5 + 80 × 0.5 = 90. Each extra test dilutes the effect of
+    any single score.
+  </p>
+
+  <h2>How to Calculate It</h2>
+
+  <p>
+    Grade = homework average × homework weight + test average × test weight
+  </p>
+
+  <p>
+    Test average = sum of your test scores ÷ number of tests. Write each weight
+    as a decimal, so 50% becomes 0.5.
+  </p>
+
+  <p>
+    This example assumes two categories at 50% each, with all tests worth the
+    same. Your class may use different categories and weights, and some
+    gradebooks do not leave empty categories out, so check how your teacher
+    sets them up. For how a single score's weight changes the size of a drop,
+    see <a href="/tools/why-does-my-grade-drop-so-much-after-one-test.html">Why Does My Grade Drop So Much After One Test?</a>
+  </p>
 
   <h2>Calculate Your Updated Grade</h2>
 
@@ -55,6 +112,12 @@
     <li>
       <a href="/tools/why-does-my-grade-drop-so-much-after-one-test.html">
         Why Does My Grade Drop So Much After One Test?
+      </a>
+    </li>
+
+    <li>
+      <a href="/tools/how-weighted-grades-work.html">
+        How Weighted Grades Work
       </a>
     </li>
 
